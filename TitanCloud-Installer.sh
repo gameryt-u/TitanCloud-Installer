@@ -45,61 +45,52 @@ while true; do
     
     rainbow_banner
 
-echo
-echo -e "\e[1;36m╔══════════════════════════════════════════════╗\e[0m"
-echo -e "\e[1;36m║            🚀 TITANCLOUD TOOLKIT            ║\e[0m"
-echo -e "\e[1;36m╚══════════════════════════════════════════════╝\e[0m"
-echo
+    echo
+    echo -e "\e[1;36m╔══════════════════════════════════════════════╗\e[0m"
+    echo -e "\e[1;36m║            🚀 TITANCLOUD TOOLKIT            ║\e[0m"
+    echo -e "\e[1;36m╚══════════════════════════════════════════════╝\e[0m"
+    echo
 
-echo -e "  \e[1;31m[01]\e[0m  SSH FIX"
-echo -e "  \e[1;33m[02]\e[0m  CLOUDFLARE INSTALLER"
-echo -e "  \e[1;32m[03]\e[0m  TAILSCALE INSTALL & UP"
-echo -e "  \e[1;36m[04]\e[0m  SSHX INSTALLER"
-echo -e "  \e[1;34m[05]\e[0m  SYSTEM UPDATER"
-echo -e "  \e[1;35m[06]\e[0m  FASTFETCH INSTALLER"
-echo -e "  \e[1;31m[07]\e[0m  PTERODACTYL INSTALLER"
-echo -e "  \e[1;33m[08]\e[0m  PUFFER PANEL INSTALLER"
-echo -e "  \e[1;32m[09]\e[0m  RDP WINDOWS 10"
-echo -e "  \e[1;36m[10]\e[0m  PROXMOX INSTALL"
-echo -e "  \e[1;34m[11]\e[0m  TitanCloud THEME"
-echo -e "  \e[1;35m[12]\e[0m  TitanCloud Systemctl ISSUE FIXER"
-echo -e "  \e[1;31m[13]\e[0m  SYSTEM INFORMATION"
+    echo -e "  \e[1;31m[01]\e[0m  SSH FIX"
+    echo -e "  \e[1;33m[02]\e[0m  CLOUDFLARE INSTALLER"
+    echo -e "  \e[1;32m[03]\e[0m  TAILSCALE INSTALL & UP"
+    echo -e "  \e[1;36m[04]\e[0m  SSHX INSTALLER"
+    echo -e "  \e[1;34m[05]\e[0m  SYSTEM UPDATER"
+    echo -e "  \e[1;35m[06]\e[0m  FASTFETCH INSTALLER"
+    echo -e "  \e[1;31m[07]\e[0m  PTERODACTYL INSTALLER"
+    echo -e "  \e[1;33m[08]\e[0m  PUFFER PANEL INSTALLER"
+    echo -e "  \e[1;32m[09]\e[0m  RDP WINDOWS 10"
+    echo -e "  \e[1;36m[10]\e[0m  PROXMOX INSTALL"
+    echo -e "  \e[1;34m[11]\e[0m  TitanCloud THEME"
+    echo -e "  \e[1;35m[12]\e[0m  TitanCloud Systemctl ISSUE FIXER"
+    echo -e "  \e[1;31m[13]\e[0m  SYSTEM INFORMATION"
 
-echo
-echo -e "\e[90m──────────────────────────────────────────────\e[0m"
-echo -e "  \e[1;31m[00]\e[0m  EXIT"
-echo -e "\e[90m──────────────────────────────────────────────\e[0m"
-echo
+    echo
+    echo -e "\e[90m──────────────────────────────────────────────\e[0m"
+    echo -e "  \e[1;31m[00]\e[0m  EXIT"
+    echo -e "\e[90m──────────────────────────────────────────────\e[0m"
+    echo
 
-read -rp $'\e[1;36m➜ Select an option: \e[0m' choice
+    read -rp "$(echo -e '\e[1;36m➜ Select an option: \e[0m')" choice
     
     case $choice in
-
-        1)
+        1|01)
             echo "Fixing SSH..."
-
             passwd
-
             sed -i \
                 -e 's/^#\?PermitRootLogin.*/PermitRootLogin yes/' \
                 -e 's/^#\?PasswordAuthentication.*/PasswordAuthentication yes/' \
                 /etc/ssh/sshd_config
-
             systemctl restart ssh 2>/dev/null || systemctl restart sshd
-
             echo "SSH access enabled."
             ;;
 
-        2)
+        2|02)
             echo "Installing Cloudflared..."
-
             ARCH=$(dpkg --print-architecture)
-
             wget -q -O /tmp/cloudflared.deb \
             "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-${ARCH}.deb"
-
             dpkg -i /tmp/cloudflared.deb
-
             read -rp "Enter Cloudflare Tunnel Token: " TOKEN
 
             cat > /etc/systemd/system/cloudflared.service << EOF
@@ -120,73 +111,53 @@ EOF
 
             systemctl daemon-reload
             systemctl enable --now cloudflared
-
             echo "Cloudflared installed and started."
             ;;
 
-        3)
+        3|03)
             echo "Installing Tailscale..."
-
             curl -fsSL https://tailscale.com/install.sh | sh
-
             echo
             echo "Starting Tailscale..."
             tailscale up
             ;;
 
-        4)
+        4|04)
             echo "Installing SSHX..."
-
             curl -sSf https://sshx.io/get | sh
-
             echo
             echo "SSHX installed."
             echo "Run: sshx"
             ;;
 
-        5)
+        5|05)
             echo "Updating system..."
-
             apt update
             apt upgrade -y
             apt autoremove -y
-
             echo "System updated."
             ;;
 
-        6)
+        6|06)
             echo "Installing Fastfetch..."
-
-            # Download and install Fastfetch from latest release
             wget -qO /tmp/fastfetch.tar.gz https://github.com/fastfetch-cli/fastfetch/releases/latest/download/fastfetch-linux-amd64.tar.gz
             tar xf /tmp/fastfetch.tar.gz --strip-components=3 -C /usr/local/bin fastfetch-linux-amd64/usr/bin/fastfetch
-
             echo
             echo "Fastfetch installed successfully!"
             fastfetch
             ;;
 
-        7)
+        7|07)
             echo "Running Pterodactyl Installer..."
-
             bash <(curl -s https://pterodactyl-installer.se)
-
             ;;
 
-        8)
+        8|08)
             echo "Installing Puffer Panel..."
-
-            # Clone the repository
             git clone https://github.com/foxytouxxx/pufferpanel-install.git /tmp/pufferpanel-install
             cd /tmp/pufferpanel-install
-
-            # Make the script executable and run it
             chmod +x pufferpanel.sh
-            
-            # Run the installer with predefined credentials
             bash pufferpanel.sh --email foxytoux@gmail.com --name foxytoux --password Fox21200 --admin
-
-            # Clean up
             cd ~
             rm -rf /tmp/pufferpanel-install
 
@@ -203,7 +174,7 @@ EOF
             echo
             ;;
 
-        9)
+        9|09)
             echo "Installing Docker..."
             apt update
             apt install -y docker.io
@@ -282,8 +253,6 @@ EOF
 
         11)
             echo "Installing TitanCloud Theme for Pterodactyl..."
-
-            # Check if Pterodactyl directory exists
             if [ ! -d "/var/www/pterodactyl" ]; then
                 echo "Pterodactyl not found in /var/www/pterodactyl"
                 echo "Please install Pterodactyl first (Option 7)"
@@ -292,29 +261,13 @@ EOF
             fi
 
             cd /var/www/pterodactyl
-            
-            # Remove existing files
             rm -rf *
-            
-            # Download TitanCloud panel
             curl -Lo panel.tar.gz https://github.com/reviactyl/panel/releases/latest/download/panel.tar.gz
-            
-            # Extract
             tar -xzvf panel.tar.gz
-            
-            # Set permissions
             chmod -R 755 storage/* bootstrap/cache/
-            
-            # Install dependencies
             COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --optimize-autoloader
-            
-            # Run migrations
             php artisan migrate --seed --force
-            
-            # Set ownership
             chown -R www-data:www-data /var/www/pterodactyl/*
-            
-            # Restart queue worker
             sudo systemctl restart pteroq.service
 
             echo
@@ -332,70 +285,51 @@ EOF
             echo "========================================="
             echo
 
-            # Backup current sysctl.conf
             cp /etc/sysctl.conf /etc/sysctl.conf.backup
 
-            # Fix HTTP/2 and network issues
             echo "Applying network optimizations for TitanCloud VPS..."
-
-            # Disable IPv6 if causing issues
             echo "net.ipv6.conf.all.disable_ipv6 = 1" >> /etc/sysctl.conf
             echo "net.ipv6.conf.default.disable_ipv6 = 1" >> /etc/sysctl.conf
-
-            # Increase buffer sizes for better HTTP/2 performance
             echo "net.core.rmem_max = 134217728" >> /etc/sysctl.conf
             echo "net.core.wmem_max = 134217728" >> /etc/sysctl.conf
             echo "net.ipv4.tcp_rmem = 4096 87380 134217728" >> /etc/sysctl.conf
             echo "net.ipv4.tcp_wmem = 4096 65536 134217728" >> /etc/sysctl.conf
-
-            # Optimize TCP settings for HTTP/2
             echo "net.ipv4.tcp_congestion_control = bbr" >> /etc/sysctl.conf
             echo "net.core.default_qdisc = fq" >> /etc/sysctl.conf
             echo "net.ipv4.tcp_notsent_lowat = 16384" >> /etc/sysctl.conf
             echo "net.ipv4.tcp_mtu_probing = 1" >> /etc/sysctl.conf
-
-            # Increase connection tracking
             echo "net.netfilter.nf_conntrack_max = 655360" >> /etc/sysctl.conf
             echo "net.ipv4.tcp_max_syn_backlog = 8192" >> /etc/sysctl.conf
             echo "net.core.somaxconn = 8192" >> /etc/sysctl.conf
 
-            # Apply sysctl settings
             sysctl -p
 
-            # Fix APT sources for Qyro
             echo "Fixing APT sources..."
             apt update --fix-missing
 
-            # Install missing dependencies
             echo "Installing required dependencies..."
             apt install -y ca-certificates curl gnupg lsb-release
 
-            # Fix Cloudflare DNS if needed
             echo "Setting up Cloudflare DNS..."
             echo "nameserver 1.1.1.1" > /etc/resolv.conf
             echo "nameserver 1.0.0.1" >> /etc/resolv.conf
 
-            # Restart networking
             echo "Restarting networking..."
             systemctl restart systemd-resolved 2>/dev/null || systemctl restart networking
 
-            # Fix Nginx if installed
             if command -v nginx &> /dev/null; then
                 echo "Fixing Nginx HTTP/2 settings..."
-                # Enable HTTP/2 in Nginx
                 sed -i 's/http2 on;/http2 on;/g' /etc/nginx/nginx.conf
                 sed -i 's/listen 443 ssl;/listen 443 ssl http2;/g' /etc/nginx/sites-available/*
                 nginx -t && systemctl restart nginx
             fi
 
-            # Fix Apache if installed
             if command -v apache2 &> /dev/null; then
                 echo "Fixing Apache HTTP/2 settings..."
                 a2enmod http2
                 systemctl restart apache2
             fi
 
-            # Fix Docker if installed
             if command -v docker &> /dev/null; then
                 echo "Fixing Docker network issues..."
                 systemctl restart docker
@@ -406,14 +340,14 @@ EOF
             rainbow_text "TitanCloud VPS Issues Fixed Successfully!"
             echo "========================================="
             echo "Applied fixes:"
-            echo "âœ“ Disabled IPv6 (if causing issues)"
-            echo "âœ“ Increased network buffer sizes"
-            echo "âœ“ Optimized TCP settings for HTTP/2"
-            echo "âœ“ Enabled BBR congestion control"
-            echo "âœ“ Fixed APT sources"
-            echo "âœ“ Set Cloudflare DNS (1.1.1.1)"
-            echo "âœ“ Fixed Nginx/Apache HTTP/2 if installed"
-            echo "âœ“ Restarted networking services"
+            echo "- Disabled IPv6 (if causing issues)"
+            echo "- Increased network buffer sizes"
+            echo "- Optimized TCP settings for HTTP/2"
+            echo "- Enabled BBR congestion control"
+            echo "- Fixed APT sources"
+            echo "- Set Cloudflare DNS (1.1.1.1)"
+            echo "- Fixed Nginx/Apache HTTP/2 if installed"
+            echo "- Restarted networking services"
             echo "========================================="
             echo "Note: System reboot recommended for all changes to take effect"
             echo
@@ -432,15 +366,13 @@ EOF
             echo "========================================="
             echo
 
-            # Hostname
-            echo -e "\033[31mâ”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”\033[0m"
-            echo -ne "\033[33mâ–¶ \033[0m"
+            echo -e "\033[31m──────────────────────────────────\033[0m"
+            echo -ne "\033[33m▶ \033[0m"
             rainbow_text "HOSTNAME"
             echo -e "\033[32m  $(hostname)\033[0m"
 
-            # RAM Usage
-            echo -e "\033[34mâ”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”\033[0m"
-            echo -ne "\033[35mâ–¶ \033[0m"
+            echo -e "\033[34m──────────────────────────────────\033[0m"
+            echo -ne "\033[35m▶ \033[0m"
             rainbow_text "RAM"
             total_ram=$(free -h | awk '/^Mem:/ {print $2}')
             used_ram=$(free -h | awk '/^Mem:/ {print $3}')
@@ -449,9 +381,8 @@ EOF
             echo -e "\033[33m  Used:  $used_ram\033[0m"
             echo -e "\033[36m  Free:  $free_ram\033[0m"
 
-            # CPU Information
-            echo -e "\033[31mâ”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”\033[0m"
-            echo -ne "\033[33mâ–¶ \033[0m"
+            echo -e "\033[31m──────────────────────────────────\033[0m"
+            echo -ne "\033[33m▶ \033[0m"
             rainbow_text "CPU"
             cpu_model=$(lscpu | grep "Model name" | awk -F': ' '{print $2}' | head -1)
             cpu_cores=$(nproc)
@@ -460,9 +391,8 @@ EOF
             echo -e "\033[33m  Cores: $cpu_cores\033[0m"
             echo -e "\033[36m  Usage: ${cpu_usage}%\033[0m"
 
-            # Disk Usage
-            echo -e "\033[34mâ”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”\033[0m"
-            echo -ne "\033[35mâ–¶ \033[0m"
+            echo -e "\033[34m──────────────────────────────────\033[0m"
+            echo -ne "\033[35m▶ \033[0m"
             rainbow_text "DISK"
             disk_total=$(df -h / | awk 'NR==2 {print $2}')
             disk_used=$(df -h / | awk 'NR==2 {print $3}')
@@ -473,39 +403,34 @@ EOF
             echo -e "\033[36m  Free:  $disk_free\033[0m"
             echo -e "\033[31m  Usage: $disk_usage_percent\033[0m"
 
-            # Uptime
-            echo -e "\033[31mâ”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”\033[0m"
-            echo -ne "\033[33mâ–¶ \033[0m"
+            echo -e "\033[31m──────────────────────────────────\033[0m"
+            echo -ne "\033[33m▶ \033[0m"
             rainbow_text "UPTIME"
             uptime_info=$(uptime -p | sed 's/up //')
             load_average=$(uptime | awk -F'load average:' '{print $2}')
             echo -e "\033[32m  Time: $uptime_info\033[0m"
             echo -e "\033[36m  Load: $load_average\033[0m"
 
-            # Public IPv4
-            echo -e "\033[34mâ”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”\033[0m"
-            echo -ne "\033[35mâ–¶ \033[0m"
+            echo -e "\033[34m──────────────────────────────────\033[0m"
+            echo -ne "\033[35m▶ \033[0m"
             rainbow_text "PUBLIC IPv4"
             public_ipv4=$(curl -s4 ifconfig.me 2>/dev/null || curl -s4 icanhazip.com 2>/dev/null || echo "Not available")
             echo -e "\033[32m  $public_ipv4\033[0m"
 
-            # Public IPv6
-            echo -e "\033[31mâ”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”\033[0m"
-            echo -ne "\033[33mâ–¶ \033[0m"
+            echo -e "\033[31m──────────────────────────────────\033[0m"
+            echo -ne "\033[33m▶ \033[0m"
             rainbow_text "PUBLIC IPv6"
             public_ipv6=$(curl -s6 ifconfig.me 2>/dev/null || curl -s6 icanhazip.com 2>/dev/null || echo "Not available")
             echo -e "\033[32m  $public_ipv6\033[0m"
 
-            # Private IPv4
-            echo -e "\033[34mâ”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”\033[0m"
-            echo -ne "\033[35mâ–¶ \033[0m"
+            echo -e "\033[34m──────────────────────────────────\033[0m"
+            echo -ne "\033[35m▶ \033[0m"
             rainbow_text "PRIVATE IPv4"
             private_ipv4=$(hostname -I | awk '{print $1}')
             echo -e "\033[32m  $private_ipv4\033[0m"
 
-            # Private IPv6
-            echo -e "\033[31mâ”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”\033[0m"
-            echo -ne "\033[33mâ–¶ \033[0m"
+            echo -e "\033[31m──────────────────────────────────\033[0m"
+            echo -ne "\033[33m▶ \033[0m"
             rainbow_text "PRIVATE IPv6"
             private_ipv6=$(hostname -I | awk '{print $2}')
             if [[ -z "$private_ipv6" ]]; then
@@ -513,9 +438,8 @@ EOF
             fi
             echo -e "\033[32m  $private_ipv6\033[0m"
 
-            # Operating System
-            echo -e "\033[34mâ”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”\033[0m"
-            echo -ne "\033[35mâ–¶ \033[0m"
+            echo -e "\033[34m──────────────────────────────────\033[0m"
+            echo -ne "\033[35m▶ \033[0m"
             rainbow_text "OPERATING SYSTEM"
             os_info=$(cat /etc/os-release | grep PRETTY_NAME | cut -d'"' -f2)
             kernel=$(uname -r)
@@ -529,7 +453,7 @@ EOF
             echo
             ;;
 
-        0)
+        0|00)
             echo "Goodbye!"
             exit 0
             ;;
